@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mayank Kumar — Interactive CV</title>
+  <meta name="description" content="Interactive, colorful, animated CV of Mayank Kumar — Full-Stack Developer" />
+    <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+  
+  body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(270deg, #ff6ec4, #7873f5, #42e695, #fdbb2d);
+  background-size: 800% 800%;
+  animation: gradientMove 15s ease infinite;
+}
+/* Canvas background full screen */
+#bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; /* Peeche rahe */
+  background: #8f8888fd; /* Dark base color */
+}
+
+
+
+    /* ------------------------- ROOT & RESET ------------------------- */
+    :root{
+      --bg1:#0f172a; /* deep navy */
+      --glass: rgba(255,255,255,0.06);
+      --accent1:#7C3AED; /* purple */
+      --accent2:#06B6D4; /* cyan */
+      --accent3:#F59E0B; /* amber */
+      --accent4:#EF4444; /* red */
+      --text:#000000;
+      --muted: rgba(0, 0, 0, 0.7);
+      --card-radius:18px;
+      --shadow: 0 10px 30px rgba(2,6,23,0.6);
+      --glass-border: rgb(0, 0, 0);
+      --max-width:1000px;
+    } 
+    
+  
+
+/* Animation */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(120deg,var(--bg1) 0%, #071022 40%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+      line-height:1.45;
+    }
+
+    
+
+   
+    /* ------------------------- LAYOUT ------------------------- */
+    .wrap{position:relative;z-index:2;max-width:var(--max-width);margin:40px auto;padding:28px}
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--card-radius);
+      box-shadow:var(--shadow);
+      border:1px solid var(--glass-border);
+      padding:22px;backdrop-filter: blur(6px);
+    }
+
+    header{
+      display:flex;gap:18px;align-items:center;padding:18px;border-radius:14px;margin-bottom:18px;
+    }
+
+    /* AVATAR */
+    .avatar{
+      width:118px;height:118px;flex:0 0 118px;border-radius:22px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent1),var(--accent2));
+      position:relative;border:4px solid rgba(255,255,255,0.06);
+    }
+    .avatar svg{width:86%;height:86%;transform:translateY(-4px)}
+
+    .name-block{flex:1}
+    .name{font-size:22px;font-weight:700;letter-spacing:0.2px}
+    .title{font-size:13px;color:var(--muted);margin-top:6px}
+    .loc-contact{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+    .chip{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:6px 10px;border-radius:999px;font-size:12px;border:1px solid rgba(255,255,255,0.03)}
+
+    /* CTA buttons */
+    .cta{display:flex;gap:10px;margin-left:auto}
+    .btn{padding:10px 14px;border-radius:12px;border:none;cursor:pointer;font-weight:600;background:linear-gradient(90deg,var(--accent2),var(--accent1));color:white;box-shadow:0 6px 18px rgba(7,10,22,0.6)}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text)}
+
+    /* GRID */
+    .main-grid{display:grid;grid-template-columns: 1fr 360px;gap:20px}
+    .panel{padding:16px;border-radius:14px}
+
+    /* SKILLS */
+    .skills .skill{margin-bottom:14px}
+    .skill .label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+    .bar{height:12px;background:rgba(255,255,255,0.03);border-radius:999px;overflow:hidden}
+    .bar > i{display:block;height:100%;border-radius:999px;width:0;transition:width 1200ms cubic-bezier(.22,.9,.3,1)}
+    .bar .html{background:linear-gradient(90deg,#FF7A7A,#FFB86B)}
+    .bar .css{background:linear-gradient(90deg,#7C3AED,#06B6D4)}
+    .bar .js{background:linear-gradient(90deg,#FFD166,#F59E0B)}
+    .bar .react{background:linear-gradient(90deg,#61dafb,#7C3AED)}
+    .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .badge{padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.04);font-size:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent)}
+
+    /* EXPERIENCE & PROJECTS */
+    .timeline{display:flex;flex-direction:column;gap:14px}
+    .item{padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.03)}
+    .item h4{font-size:15px;margin-bottom:6px}
+    .item p{font-size:13px;color:var(--muted)}
+
+    /* ABOUT */
+    .about{font-size:15px;color:var(--muted);margin:8px 0 14px}
+
+    /* FOOTER SKILLS LINE */
+    .skill-cloud{display:flex;flex-wrap:wrap;gap:10px}
+
+    /* MOBILE */
+    @media (max-width:900px){
+      .main-grid{grid-template-columns:1fr;}
+      .avatar{width:96px;height:96px}
+      .card{padding:14px}
+    }
+
+    
+
+    /* micro-interactions */
+    .pulse{animation:pulseGlow 2.6s infinite}
+    @keyframes pulseGlow{0%{box-shadow:0 0 0 0 rgba(124,58,237,0.22)}50%{box-shadow:0 0 40px 10px rgba(124,58,237,0.02)}100%{box-shadow:0 0 0 0 rgba(124,58,237,0.02)}}
+
+    /* long content style to make CV "bhari" */
+    .section-title{font-size:14px;color:var(--accent2);font-weight:700;margin-bottom:10px}
+    .long-text{font-size:14px;color:var(--muted);margin-bottom:10px;text-align:justify}
+
+  </style>
+</head>
+<body>
+  <div class="moving-gradient" aria-hidden></div>
+  <canvas id="bg"></canvas>
+
+
+  <div class="wrap">
+    <div class="card">
+      <header>
+        <div class="avatar" title="Mayank's Avatar">
+  <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Gradient border -->
+      <linearGradient id="g1" x1="0" x2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity="0.28" />
+        <stop offset="1" stop-color="#fff" stop-opacity="0.06" />
+      </linearGradient>
+
+      <!-- Mask to put photo inside circle -->
+      <clipPath id="avatarClip">
+        <circle cx="100" cy="100" r="80" />
+      </clipPath>
+    </defs>
+
+    <!-- Outer background with gradient -->
+    <rect width="100%" height="100%" rx="24" fill="url(#g1)" />
+
+    <!-- Your photo inside circle -->
+    <image href="mayank.jpg" x="20" y="20" width="160" height="160" clip-path="url(#avatarClip)" preserveAspectRatio="xMidYMid slice"/>
+  </svg>
+</div>
+
+
+        <div class="name-block">
+          <div class="name">Mayank Kumar</div>
+          <div class="title">Full Stack Devloper · Student (Class 12) · Generative AI Enthusiast</div>
+
+          <div class="loc-contact">
+            <div class="chip"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/googlemaps.svg" 
+         alt="Location" width="16" height="16" style="margin-right:6px;">
+         South Delhi, India</div>
+            <a class="chip" href="https://www.instagram.com/sitespark_studio7/" target="_blank">
+  sitespark_studio7 <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/instagram.svg" 
+         alt="Instagram" width="16" height="16" style="margin-right:6px;">
+</a>
+<a class="chip" href="https://www.instagram.com/the_mayank_verse/" target="_blank">
+  the_mayank_verse (2nd ID) <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/instagram.svg" 
+         alt="Instagram" width="16" height="16" style="margin-right:6px;">
+</a>
+
+            <div class="chip"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/windows.svg" 
+       alt="Windows" width="16" height="16" style="margin-right:6px;">
+       Windows 11 </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="main-grid">
+        <main class="panel">
+          <section class="about-section">
+            <div class="section-title">Profile Summary</div>
+            <div class="about long-text">Hi — I am <strong>Mayank</strong>, a passionate full-stack developer from South Delhi. I build highly-interactive, responsive websites using HTML, CSS and JavaScript. I combine visual design with performance-focused code and basic cybersecurity practices. I have completed a Generative AI course and enjoy applying AI tools for design automation and content generation. I love drawing, creating small creative projects, and maintaining an Instagram portfolio under <em>sitespark_studio7</em> and <em>The_mayank_verse</em>. I am Social media and company manager of <B>Grow with AD </B> I focus on clean, accessible, and mobile-first interfaces that perform smoothly across phones and desktops.</div>
+          </section>
+
+          <section class="section-title">Experience & Projects</section>
+          <div class="timeline">
+            <div class="item">
+              <h4>Personal Portfolio — Interactive Website</h4>
+              <p>Designed and developed a public portfolio showcasing projects, case studies, and creative work. Responsive, animated components, small JS interactions, and a printable CV view. Hosted on GitHub Pages / other static hosting.</p>
+            </div>
+
+            <div class="item">
+              <h4>Company Website Grow With AD </h4>
+              <p>Complete my company website with around 600+ lines of code in only two days dont use any ai i will make it by myself</p>
+            </div>
+
+            <div class="item">
+              <h4>History Chapter Portfolio — "Bricks, Beads and Bones"</h4>
+              <p>Created a 15-page point-wise portfolio for NCERT Class 12 history chapter with clear notes and visuals. Focused on accurate content, readable typography, and downloadable pages for study.</p>
+            </div>
+
+            <div class="item">
+              <h4>Mini Projects & Demos</h4>
+              <p>Small interactive games, CSS art, gallery sliders, and a Git workflow demo to push a project to GitHub.</p>
+            </div>
+
+            <div class="item">
+              <h4>Freelance / Client Work</h4>
+              <p>Building websites for new brands and startups — focus on fast delivery, mobile-first design, and clear communication.</p>
+            </div>
+          </div>
+
+          <section style="margin-top:16px">
+            <div class="section-title">Education & Certifications</div>
+            <div class="item">
+              <h4>Class 12th (CBSE) — Web Application </h4>
+              <p>Currently studying Class 12; completed multiple portfolio projects and certifications in Generative AI.</p>
+            </div>
+            <div class="item" style="margin-top:10px">
+              <h4>Generative AI Course & Cybersecurity Basics</h4>
+              <p>Completed an introductory generative AI course — applied AI tools for content and design generation. Learned core cybersecurity fundamentals.</p>
+            </div>
+            <div class="item" style="margin-top:10px">
+              <h4>School Website Making Compition</h4>
+              <p>Participed In a Website Making Compition And Get First Price By Making A E-commerce Website Which is fully intractive, animated, colorful and fully responsive </div>
+          </section>
+
+          <section style="margin-top:14px">
+            <div class="section-title">Selected Achievements & Activities</div>
+            <div class="long-text">Drawing and digital art exhibitions, active content sharing on Instagram, consistently delivering school-level portfolio projects with high presentation standards. Comfortable presenting and printing polished portfolios.</div>
+          </section>
+
+        </main>
+
+        <aside class="panel" style="width:100%">
+          <div class="section-title">Skills & Tools</div>
+          <div class="skills">
+            <div class="skill">
+              <div class="label"><span>HTML5</span><span>96%</span></div>
+              <div class="bar"><i class="html" data-w="96%"></i></div>
+            </div>
+            <div class="skill">
+              <div class="label"><span>CSS3 (Flex, Grid, Animations)</span><span>94%</span></div>
+              <div class="bar"><i class="css" data-w="94%"></i></div>
+            </div>
+            <div class="skill">
+              <div class="label"><span>JavaScript (ES6+)</span><span>90%</span></div>
+              <div class="bar"><i class="js" data-w="90%"></i></div>
+            </div>
+            <div class="skill">
+              <div class="label"><span>React (basics)</span><span>78%</span></div>
+              <div class="bar"><i class="react" data-w="78%"></i></div>
+            </div>
+
+            <!-- Additional skills added -->
+            <div class="skill">
+              <div class="label"><span>Bootstrap / Tailwind (UI)</span><span>85%</span></div>
+              <div class="bar"><i class="css" data-w="85%"></i></div>
+            </div>
+            <div class="skill">
+              <div class="label"><span>Git & GitHub</span><span>87%</span></div>
+              <div class="bar"><i class="html" data-w="87%"></i></div>
+            </div>
+            <div class="skill">
+              <div class="label"><span>Figma / UI Design</span><span>80%</span></div>
+              <div class="bar"><i class="js" data-w="80%"></i></div>
+            </div>
+            <div class="skill">
+              <div class="label"><span>Generative AI / Prompting</span><span>82%</span></div>
+              <div class="bar"><i class="react" data-w="82%"></i></div>
+            </div>
+            <div class="skill">
+              <div class="label"><span>Basic Cybersecurity Practices</span><span>70%</span></div>
+              <div class="bar"><i class="css" data-w="70%"></i></div>
+            </div>
+
+            <div class="badges" style="margin-top:12px">
+              <div class="badge">Responsive Design</div>
+              <div class="badge">Accessibility A11y</div>
+              <div class="badge">Performance Optimized</div>
+              <div class="badge">Print-friendly</div>
+              <div class="badge">Mobile-friendly</div>
+              <div class="badge">Portfolio Author</div>
+            </div>
+
+            <hr style="margin:14px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)" />
+
+            <div class="section-title">Contact & Links</div>
+            <a class="chip" href="mailto:Mayank75033@gmail.com" target="_blank">
+  <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/gmail.svg" 
+       alt="Email" width="16" height="16" style="margin-right:6px;">
+  Mayank75033@gmail.com
+</a>
+<a class="chip" href="https://github.com/mayank544" target="_blank">
+  <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" 
+       alt="GitHub" width="16" height="16" style="margin-right:6px;">
+  @mayank544
+</a>
+<a class="chip" href="https://wa.me/917503315833" target="_blank">
+  <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/whatsapp.svg" 
+       alt="WhatsApp" width="16" height="16" style="margin-right:6px;">
+  +91 75033 15833
+</a>
+
+            <div style="margin-top:8px;font-size:13px;color:var(--muted)">Note: I reply at the time of 8:00 PM.</div>
+            </div>
+
+            <div style="margin-top:12px" class="section-title">Skill Cloud</div>
+            <div class="skill-cloud">
+              <div class="badge">HTML</div>
+              <div class="badge">CSS</div>
+              <div class="badge">JS</div>
+              <div class="badge">React</div>
+              <div class="badge">Git</div>
+              <div class="badge">Figma</div>
+              <div class="badge">Node.js (basics)</div>
+              <div class="badge">SEO Basics</div>
+              <div class="badge">AI Tools</div>
+              <div class="badge">Design Systems</div>
+              <div class="badge">Debugging</div>
+              <div class="badge">Video Editing (CapCut,Kinemaster,VN)</div>
+              <div class="badge">Photo Editing (Canva,Photoshop,Picsart)</div>
+              <div class="badge">Managing Social Media </div>
+            </div>
+
+          </div>
+        </aside>
+      </div>
+
+      
+
+      <footer style="margin-top:18px;padding-top:12px;border-top:1px dashed rgba(255,255,255,0.03);display:flex;justify-content:space-between;align-items:center">
+        <div style="font-size:13px;color:var(--muted)">Last updated: Sep 05, 2025</div>
+        <div style="font-size:13px;color:var(--muted)">Made By Mayank 😀</div>
+      </footer>
+
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for (let i = 0; i < 100; i++) {
+  particles.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 4 + 1,
+    dx: (Math.random() - 0.5) * 2,
+    dy: (Math.random() - 0.5) * 2,
+    color: `hsl(${Math.random() * 360}, 70%, 60%)`
+  });
+}
+
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.fill();
+
+    p.x += p.dx;
+    p.y += p.dy;
+
+    if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+    if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+  });
+}
+
+function animate() {
+  draw();
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+    // ---------------------- Skill bars animate on load ----------------------
+    window.addEventListener('load', ()=>{
+      document.querySelectorAll('.bar > i').forEach(el=>{
+        const w = el.getAttribute('data-w') || '80%';
+        setTimeout(()=> el.style.width = w, 200);
+      })
+    })
+
+    // ---------------------- Theme toggle (simple) ----------------------
+    const themeToggle = document.getElementById('themeToggle');
+    let dark=true;
+    themeToggle.addEventListener('click', ()=>{
+      dark = !dark;
+      if(!dark){
+        document.documentElement.style.setProperty('--bg1','#f6f9ff');
+        document.documentElement.style.setProperty('--text','#0b1220');
+        document.documentElement.style.setProperty('--muted','rgba(11,18,32,0.7)');
+        document.body.style.background = 'linear-gradient(120deg,#f6f9ff,#e8f2ff)';
+      } else {
+        document.documentElement.style.setProperty('--bg1','#0f172a');
+        document.documentElement.style.setProperty('--text','#e6eef8');
+        document.documentElement.style.setProperty('--muted','rgba(230,238,248,0.7)');
+        document.body.style.background = 'linear-gradient(120deg,#0f172a,#071022)';
+      }
+    })
+    // ---------------------- Small accessibility: keyboard focus ----------------------
+    document.querySelectorAll('button').forEach(b=>{
+      b.addEventListener('keydown', e=>{ if(e.key === 'Enter') b.click(); })
+    })
+
+    // ---------------------- Mobile-touch subtle parallax for header avatar ----------------------
+    const avatar = document.querySelector('.avatar');
+    let touchX=0, touchY=0;
+    addEventListener('mousemove', (e)=>{
+      const cx = (e.clientX - innerWidth/2)/innerWidth;
+      const cy = (e.clientY - innerHeight/2)/innerHeight;
+      avatar.style.transform = `translate3d(${cx*8}px,${cy*8}px,0) rotate(${cx*4}deg)`;
+    })
+
+    // keep canvas performing lightly on mobile
+    let lastFrame = 0;
+    function throttle(now){
+      if(now - lastFrame > 16){ lastFrame = now; draw(); }
+      requestAnimationFrame(throttle);
+    }
+    requestAnimationFrame(throttle);
+    
+  </script>
+</body>
+</html>
